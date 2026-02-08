@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Will You Be My Valentine?</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+    .heart {
+      animation: float 3s ease-in-out infinite;
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.7;
+    }
+    .flower {
+      animation: float 4s ease-in-out infinite;
+      position: absolute;
+      font-size: 2.5rem;
+      opacity: 0.8;
+    }
+    .heart-shape {
+      width: 200px;
+      height: 200px;
+      background: url('annah-photo.jpg') center/cover;
+      clip-path: polygon(50% 20%, 60% 5%, 75% 0%, 85% 5%, 95% 15%, 100% 30%, 100% 45%, 95% 60%, 85% 75%, 70% 85%, 50% 100%, 30% 85%, 15% 75%, 5% 60%, 0% 45%, 0% 30%, 5% 15%, 15% 5%, 25% 0%, 40% 5%);
+    }
+    .video-glow {
+      box-shadow: 0 0 30px 10px rgba(236, 72, 153, 0.6), 0 0 60px 20px rgba(236, 72, 153, 0.4);
+      border-radius: 8px;
+    }
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-50px) scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+      }
+    }
+    .reason-animate {
+      animation: slideIn 0.5s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-pink-300 via-red-200 to-pink-400 overflow-hidden relative">
+
+  <div class="heart" style="top: 10%; left: 10%; animation-delay: 0s;">💕</div>
+  <div class="heart" style="top: 20%; right: 15%; animation-delay: 0.5s;">💖</div>
+  <div class="heart" style="bottom: 15%; left: 20%; animation-delay: 1s;">💗</div>
+  <div class="heart" style="top: 60%; right: 10%; animation-delay: 1.5s;">💝</div>
+  <div class="heart" style="bottom: 30%; right: 25%; animation-delay: 2s;">💘</div>
+  <div class="heart" style="top: 40%; left: 5%; animation-delay: 2.5s;">❤️</div>
+  
+  <div class="flower" style="top: 15%; right: 5%; animation-delay: 0.3s;">🌹</div>
+  <div class="flower" style="bottom: 20%; right: 15%; animation-delay: 1.2s;">🌺</div>
+  <div class="flower" style="top: 50%; left: 8%; animation-delay: 1.8s;">🌸</div>
+  <div class="flower" style="bottom: 10%; left: 12%; animation-delay: 2.3s;">🌷</div>
+  <div class="flower" style="top: 30%; right: 20%; animation-delay: 0.8s;">💐</div>
+
+  <div class="z-10 text-center">
+    <div class="heart-shape shadow-2xl mx-auto mb-6"></div>
+    <h1 class="text-5xl font-bold text-red-800 mb-8 drop-shadow-lg">Will you be my Valentine, Annah? 💖</h1>
+
+    <div class="relative w-80 h-40 mx-auto">
+      <button id="yes" class="absolute left-1/2 -translate-x-32 top-12 bg-red-500 hover:bg-red-600 text-white px-8 py-4 rounded-full text-xl font-semibold shadow-lg transition">Yes 💕</button>
+      <button id="no" class="absolute left-1/2 translate-x-8 top-12 bg-gray-600 hover:bg-gray-700 text-white px-8 py-4 rounded-full text-xl font-semibold shadow-lg transition">No 🙃</button>
+    </div>
+
+    <button id="reasonsBtn" class="mt-8 bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 rounded-full text-lg font-semibold shadow-lg transition">
+      Why? 🤔
+    </button>
+
+    <div id="reasonsBox" class="hidden mt-6 bg-white bg-opacity-90 rounded-3xl p-6 max-w-md mx-auto shadow-2xl">
+      <p id="reasonText" class="text-xl text-red-700 font-semibold mb-4 text-center"></p>
+      <button id="nextReason" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-full font-semibold transition">Next Reason ❤️</button>
+    </div>
+
+    <div id="message" class="hidden mt-8 text-3xl font-bold text-red-800">Yayyy 💃🏽💃🏽💃🏽</div>
+  </div>
+
+  <div id="countdown" class="hidden fixed inset-0 bg-gradient-to-br from-pink-300 via-red-200 to-pink-400 z-40 flex items-center justify-center">
+    <div class="text-9xl font-bold text-red-800 drop-shadow-2xl" id="countdownNumber">5</div>
+  </div>
+
+  <div id="overlay" class="hidden fixed inset-0 bg-black bg-opacity-90 z-50 cursor-pointer">
+    <div class="w-full h-full flex items-center justify-center" id="overlayBg">
+      <video id="videoPlayer" controls autoplay class="w-4/5 h-4/5 max-w-4xl max-h-screen pointer-events-auto video-glow">
+        <source src="YTDown.com_YouTube_Beyonce-Blue-Ivy-SAINt-JHN-WizKid-BROWN-_Media_vRFS0MYTC1I_001_1080p.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const message = document.getElementById("message");
+    const overlay = document.getElementById("overlay");
+    const reasonsBtn = document.getElementById("reasonsBtn");
+    const reasonsBox = document.getElementById("reasonsBox");
+    const reasonText = document.getElementById("reasonText");
+    const nextReason = document.getElementById("nextReason");
+
+    const reasons = [
+      "Your smile lights up my entire world 🌟",
+      "You make every day feel like an adventure 🌈",
+      "Your laugh is my favorite sound 😊",
+      "You're the most beautiful person inside and out 💖",
+      "You make me want to be a better person ✨",
+      "Your kindness inspires me every day 🌺",
+      "You understand me like no one else does 💕",
+      "Every moment with you is a treasure 💎",
+      "You're my best friend and so much more 🤗",
+      "Your presence makes everything better 🌟",
+      "You're incredibly smart and talented 👩🏾‍🍳",
+      "You make me laugh even on tough days 😂",
+      "Your eyes are absolutely mesmerizing 👁️",
+      "You're the most caring person I know 🤍",
+      "You inspire me to chase my dreams 🌠",
+      "Your hugs feel like home 🏡",
+      "You're my favorite person to talk to 💬",
+      "You make ordinary moments extraordinary ✨",
+      "Your strength amazes me every day 💪",
+      "You're simply irreplaceable 💖"
+    ];
+
+    let currentReason = 0;
+
+    reasonsBtn.addEventListener("click", () => {
+      reasonsBox.classList.toggle("hidden");
+      if (!reasonsBox.classList.contains("hidden")) {
+        reasonText.textContent = reasons[currentReason];
+      }
+    });
+
+    nextReason.addEventListener("click", () => {
+      reasonText.classList.remove("reason-animate");
+      setTimeout(() => {
+        currentReason = (currentReason + 1) % reasons.length;
+        reasonText.textContent = reasons[currentReason];
+        reasonText.classList.add("reason-animate");
+      }, 50);
+    });
+
+    // Make NO button run away when cursor gets close
+    document.addEventListener("mousemove", (e) => {
+      const rect = noBtn.getBoundingClientRect();
+      const btnX = rect.left + rect.width / 2;
+      const btnY = rect.top + rect.height / 2;
+      const distance = Math.sqrt((e.clientX - btnX) ** 2 + (e.clientY - btnY) ** 2);
+      
+      if (distance < 100) {
+        const btnWidth = rect.width;
+        const btnHeight = rect.height;
+        let x = Math.random() * (window.innerWidth - btnWidth);
+        let y = Math.random() * (window.innerHeight - btnHeight);
+        x = Math.max(0, Math.min(x, window.innerWidth - btnWidth));
+        y = Math.max(0, Math.min(y, window.innerHeight - btnHeight));
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+      }
+    });
+
+    // Show video overlay when YES is clicked
+    yesBtn.addEventListener("click", () => {
+      const countdownEl = document.getElementById("countdown");
+      const countdownNumber = document.getElementById("countdownNumber");
+      
+      countdownEl.classList.remove("hidden");
+      let count = 5;
+      
+      const timer = setInterval(() => {
+        count--;
+        if (count > 0) {
+          countdownNumber.textContent = count;
+        } else {
+          clearInterval(timer);
+          countdownEl.classList.add("hidden");
+          message.classList.remove("hidden");
+          overlay.classList.remove("hidden");
+          document.getElementById("videoPlayer").play();
+        }
+      }, 1000);
+    });
+
+    // Close video when clicking outside
+    overlay.addEventListener("click", (e) => {
+      overlay.classList.add("hidden");
+      document.getElementById("videoPlayer").pause();
+    });
+    
+    document.getElementById("videoPlayer").addEventListener("click", (e) => {
+      e.stopPropagation();
+    });
+  </script>
+</body>
+</html>
